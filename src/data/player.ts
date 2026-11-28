@@ -6,6 +6,7 @@ export const ATTRIBS = ['life', 'power', 'guard', 'speed'];
 
 const player: Player = {
   life: 10,
+  maxLife: 10,
   power: 1,
   guard: 0,
   speed: 1,

@@ -2,15 +2,15 @@
   import { fly } from 'svelte/transition';
   import { bounceOut } from 'svelte/easing';
 
-  export let hero;
+  export let life;
 
   const animation = { x: 5, duration: 200, easing: bounceOut, opacity: 1 };
 </script>
 
 <div class="life-bar">
-  {#key hero.life}
+  {#key life}
     <p class="heart">🫀</p>
-    <progress in:fly={animation} value={hero.life * 10} max="100" />
+    <progress in:fly={animation} value={life * 10} max="100" />
   {/key}
 </div>
 
@@ -38,13 +38,8 @@
     background-color: green;
   }
 
-  progress::-webkit-progress-bar {
-    border-radius: 20px;
-  }
-
   progress::-webkit-progress-value {
     background: linear-gradient(red, black);
-    border-radius: 20px;
   }
   progress {
     width: 100px;

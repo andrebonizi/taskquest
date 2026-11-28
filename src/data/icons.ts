@@ -1,3 +1,5 @@
+import { Numeric } from '../interfaces/panel';
+
 export const weapons = {
   wrench: '🔧',
   chain: '⛓',
@@ -221,23 +223,23 @@ export const status = {
   },
 };
 
-export const clock = {
-  1: '🕛',
-  2: '🕚',
-  3: '🕙',
-  4: '🕘',
-  5: '🕗',
-  6: '🕖',
-  7: '🕕',
-  8: '🕔',
-  9: '🕓',
-  10: '🕒',
-  11: '🕑',
-  12: '🕐',
-};
+export const clock: Array<String> = [
+  '🕛',
+  '🕚',
+  '🕙',
+  '🕘',
+  '🕗',
+  '🕖',
+  '🕕',
+  '🕔',
+  '🕓',
+  '🕒',
+  '🕑',
+  '🕐',
+];
 
-export function getFaceIcon(life: number): string | null {
-  if (life < 0 || life > 10) return null;
+export function getFaceIcon(life: number): string | undefined {
+  if (life < 0 || life > 10) return undefined;
   if (life < 3) return '😭';
   if (life < 5) return '😰';
   if (life < 7) return '😬';

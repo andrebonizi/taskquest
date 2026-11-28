@@ -9,7 +9,7 @@
   import MusicButton from './components/MusicButton.svelte';
   import Store from './components/Store.svelte';
   import TaskList from './components/tasks/TaskList.svelte';
-  import Info from './components/info/Info.svelte';
+  import Status from './components/info/Status.svelte';
   import { initializeApp } from 'firebase/app';
   import {
     signin,
@@ -75,6 +75,9 @@
     const { damage } = event.detail;
 
     hero.life -= hero.guard && damage > hero.guard ? damage - hero.guard : 0;
+    if (hero.life <= 0) {
+      endBattle(event);
+    }
   }
 
   function updateItems(event: CustomEvent): void {
@@ -98,6 +101,12 @@
   }
 </script>
 
+<!-- 
+// TECHNICAL DEBT:
+
+-Components with event triggers should be wrapped inside another component
+
+-->
 <main>
   {#if battleOn}
     <Battle
@@ -109,31 +118,32 @@
   {/if}
 
   <div class="header">
-    <Info user={loggedUser} {hero} />
+    <Status user={loggedUser} {hero} />
     {#if window.navigator.onLine}
       <button
-        class="logout-btn"
+        class="auth-btn"
         on:click={() => {
           loggedUser ? signout(auth) : signin(auth, AUTH_PROVIDER);
         }}
       >
-        {!loggedUser ? 'Login 🚪' : 'Sair 🔚'}
+        <div class="door">🚪</div>
+        <div class="label">{!loggedUser ? 'Login' : 'Logout'}</div>
       </button>
     {/if}
   </div>
   <div class="container">
     <div class="menu">
-      <Inventory
-        {hero}
-        on:change={collapse}
-        on:useItem={useItem}
-        on:equipItem={updateStats}
-      />
       <TaskList
         {hero}
         on:startBattle={startBattle}
         on:playerHit={playerHit}
         on:change={collapse}
+      />
+      <Inventory
+        {hero}
+        on:change={collapse}
+        on:useItem={useItem}
+        on:equipItem={updateStats}
       />
       <Store
         gold={hero.gold}
@@ -175,30 +185,35 @@
     flex-direction: column;
     align-items: flex-start;
   }
-
   .header {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
   }
-
-  button {
-    padding: 10px 5px;
-    border-radius: 15px;
-    margin-left: 10px;
-    background: linear-gradient(gray, darkred);
-    cursor: pointer;
-  }
-  .logout-btn {
-    cursor: pointer;
-    font-family: 'Lobster';
-    font-size: 20px;
-    width: min-content;
+  .door {
     position: absolute;
-    right: 0;
-    margin-right: 20px;
-    text-shadow: 2px 2px 4px black;
+    z-index: 0;
+    cursor: pointer;
+    transform: scale(5);
+    margin-top: 40%;
+    filter: drop-shadow(black 1px 5px 6px);
+  }
+  .label {
+    position: relative;
+    font-family: 'Lobster';
+    font-size: 10px;
+    z-index: 1;
+    text-shadow: 1px 5px black;
+    margin-top: -10px;
+  }
+  .auth-btn {
+    position: fixed;
+    right: 1%;
+    top: 3%;
     color: whitesmoke;
+    width: min-content;
+    cursor: pointer;
+    border: none;
   }
 
   @media screen and (min-width: 800px) {

@@ -20,16 +20,13 @@
   </div>
   <div class="window">
     <div>
-      <Life {hero} />
+      <Life life={hero.life} />
       Attack:{#key hero.power}{hero.power}{/key}<br />
       Defense:{#key hero.guard}{hero.guard}{/key}<br />
       Speed:{#key hero.speed}{hero.speed}{/key}<br />
     </div>
     <div>
-      Status {getFaceIcon(hero.life)}<br />
-      Money ${hero.gold}{coin}<br />
-      Level {hero.level}{use.books.bookCollection}<br />
-      Exp:
+      {use.books.bookCollection}Level {hero.level}<br />
       {#key hero.xp}
         <progress
           in:fly={{ x: 5, duration: 200, opacity: 1, easing: bounceOut }}
@@ -38,6 +35,8 @@
           max="100"
         />
       {/key}<br />
+      {getFaceIcon(hero.life)}Status <br />
+      {coin}Money ${hero.gold}<br />
     </div>
   </div>
 </main>
@@ -50,10 +49,11 @@
   .menu-box {
     display: flex;
     flex-direction: column;
-    width: fit-content;
     padding: 0;
-    border-radius: 10px;
     font-size: 1rem;
+  }
+  .xp-bar {
+    width: 0%;
   }
   .user-logo {
     border-radius: 50%;
@@ -68,16 +68,15 @@
   .window {
     display: flex;
     background: linear-gradient(white, burlywood);
-    filter: drop-shadow(3px 5px 6px black);
-    border: 1px solid black;
-    border-radius: 25px;
+    filter: drop-shadow(1px 5px 6px black);
+    border-radius: 25px 0px;
     align-items: flex-start;
     color: black;
     gap: 40px;
     padding: 20px;
   }
   .hero-name {
-    font-size: 2rem;
+    font-size: 200%;
     text-shadow: 3px 3px 5px black;
     color: goldenrod;
     height: fit-content;

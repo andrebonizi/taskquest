@@ -1,4 +1,6 @@
-<script>
+<script lang="ts">
+  import type { Player } from '../../interfaces/user';
+
   import { fly } from 'svelte/transition';
   import { bounceOut } from 'svelte/easing';
   import { onMount, onDestroy, createEventDispatcher } from 'svelte';
@@ -13,36 +15,35 @@
   import Background from './Background.svelte';
 
   export let level = 1;
-  export let hero;
+  export let hero: Player;
 
   const dispatch = createEventDispatcher();
+  const CLOCK_HOURS = 12;
+  const CLOCK_SPEED = 200;
 
-  let count = 12;
-  let timer;
-  let attackBtn;
-  let monster;
+  let count: number = CLOCK_HOURS;
+  let timer: NodeJS.Timeout;
+  let attackBtn: HTMLButtonElement;
+  let monster: HTMLDivElement;
 
   $: trigger = false;
   $: enemy = { life: 10 * level, power: 1 * level, speed: 1 * level };
-  $: player = hero;
 
   function startTimer() {
     trigger = true;
     return setTimeout(function () {
-      const actionSpeed =
-        enemy.speed - player.speed >= 1 ? enemy.speed - player.speed : 1;
-      count -= actionSpeed;
+      count -= 1;
       if (count <= 0) {
         enemyAttack();
       }
       return enemy.life <= 0 ? clearTimeout(timer) : startTimer();
-    }, 100);
+    }, CLOCK_SPEED);
   }
 
-  function move(node) {
+  function move(node: HTMLButtonElement) {
     if (node) {
-      node.style.top = Math.random() * (window.screen.height / 2) + 'px';
-      node.style.left = Math.random() * (window.screen.width / 2) + 'px';
+      node.style.top = Math.random() * (window.innerHeight / 2) + 'px';
+      node.style.left = Math.random() * (window.innerWidth / 2) + 'px';
     }
   }
 
@@ -52,7 +53,7 @@
 
   function playerAttack() {
     monster.animate(damage, slowTiming);
-    enemy.life = enemy.life - player.power;
+    enemy.life = enemy.life - hero.power;
     switchTrigger();
     resetCount();
   }
@@ -60,32 +61,33 @@
   function enemyAttack() {
     monster.animate(tackle, quickTiming);
     dispatch('playerHit', { damage: enemy.power });
+    hero.life -= enemy.power - hero.guard;
     move(attackBtn);
     resetCount();
   }
 
   function resetCount() {
-    count = 12;
+    count = CLOCK_HOURS;
   }
 
   function gainXp() {
-    player.xp += level * 3;
-    if (player.xp >= 100) {
-      player.level++;
-      player.xp = 0;
+    hero.xp += level * 3;
+    if (hero.xp >= 100) {
+      hero.level++;
+      hero.xp = 0;
     }
   }
 
   function finishBattle() {
     clearTimeout(timer);
-    if (player.life > 0) {
-      player.gold += level;
+    if (hero.life > 0) {
+      hero.gold += level;
       gainXp();
     } else {
-      player.life = player.maxLife;
-      player.gold = 0;
+      hero.life = hero.maxLife;
+      hero.gold = 0;
     }
-    dispatch('endBattle', { player: player });
+    dispatch('endBattle', { player: hero });
   }
 
   onMount(() => (timer = startTimer()));
@@ -93,7 +95,7 @@
 </script>
 
 <div class="background">
-  {#if player.life <= 0}
+  {#if hero.life <= 0}
     <button class="btn" on:click={finishBattle}>💀 ...Game Over... 💀</button>
   {:else}
     <Background />
