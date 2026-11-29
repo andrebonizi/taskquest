@@ -19,7 +19,6 @@
   } from './firebase/auth';
   import { onAuthStateChanged } from 'firebase/auth';
   import { getFirestore } from 'firebase/firestore';
-  import { initialItems } from './data/items';
   import { collapse } from './utils/collapse';
   import { getPlayer, setLocalPlayer } from './data/player';
 
@@ -32,7 +31,7 @@
   let loggedUser: UserInfo | null = null;
 
   $: taskLevel = 1;
-  $: items = initialItems;
+  $: items = [{}, {}, {}, {}, {}, {}, {}];
   $: hero = getPlayer();
 
   if (window.navigator.onLine) {
@@ -56,8 +55,6 @@
     console.log('PhotoURL: ', fbUser.photoURL);
 
     loggedUser = fbUser;
-    //setLocalUser(fbUser as unknown as User);
-    //storeUser(db, fbUser);
   }
 
   function startBattle(event: CustomEvent): void {
@@ -157,8 +154,6 @@
 </main>
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
-
   main {
     text-align: left;
     padding: 0;
@@ -170,7 +165,6 @@
   .menu {
     border-radius: 10px;
     border: 2px outset gray;
-    font-family: 'Lobster';
     width: 100%;
     padding-bottom: 20px;
     display: flex;

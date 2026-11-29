@@ -134,7 +134,6 @@
     padding: 5px;
     border-radius: 10px;
     background: lightgoldenrodyellow;
-    font-family: 'Lobster';
     justify-content: space-between;
     align-items: center;
     user-select: none;

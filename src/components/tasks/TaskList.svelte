@@ -120,7 +120,6 @@
     border-radius: 10px;
     padding: 20px;
     border: 2px outset rgb(173, 87, 17);
-    font-family: 'Lobster';
     font-weight: lighter;
     background: gray;
     display: flex;
@@ -164,7 +163,6 @@
     flex-direction: row;
     justify-content: flex-start;
     align-items: center;
-    font-size: 1.5rem;
     padding: 0;
     margin: 0;
   }
@@ -174,15 +172,12 @@
     background: lightgoldenrodyellow;
   }
 
-  select > option {
-    background: green;
-  }
-
   .add-button {
     text-shadow: 1px 2px 5px black;
     cursor: pointer;
     font-size: 2.5rem;
     margin-top: -10px;
+    margin-left: 20px;
   }
 
   .add-button:hover {

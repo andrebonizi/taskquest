@@ -1,6 +1,5 @@
 import { Player } from '../interfaces/user';
 import { LOCAL_PLAYER } from '../utils/constants';
-import { equipFactory, initialItems } from './items';
 
 export const ATTRIBS = ['life', 'power', 'guard', 'speed'];
 
@@ -13,11 +12,11 @@ const player: Player = {
   gold: 0,
   xp: 0,
   level: 1,
-  items: initialItems,
+  items: [{}, {}, {}, {}, {}, {}],
   equip: {
-    weapon: equipFactory(),
-    armor: equipFactory(),
-    misc: equipFactory(),
+    weapon: {},
+    armor: {},
+    misc: {},
   },
   tasks: [],
 };

@@ -6,7 +6,6 @@
 
   import { ATTRIBS } from '../../data/player';
   import { createEventDispatcher, onMount } from 'svelte';
-  import { EQUIP_TYPES } from '../../data/items';
   import { initialCollapse } from '../../utils/collapse';
 
   export let hero: Player;
@@ -18,7 +17,7 @@
   function useItem(event: CustomEvent) {
     const { item } = event.detail;
     if (item.type === 'consumable') consume(item);
-    if (EQUIP_TYPES.includes(item.type)) equip(item);
+    if (['weapon', 'armor', 'misc'].includes(item.type)) equip(item);
   }
 
   function consume(item: ItemType) {
@@ -56,7 +55,7 @@
   }
 
   function getEquipDisplay(equip: ItemType) {
-    return !equip ? 'Nothing...' : equip.icon + ' ' + equip.name;
+    return !equip.name ? 'Nothing...' : equip.icon + ' ' + equip.name;
   }
 
   function change() {

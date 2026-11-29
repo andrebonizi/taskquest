@@ -6,12 +6,7 @@
   import { onMount, onDestroy, createEventDispatcher } from 'svelte';
   import { clock } from '../../data/icons';
   import { enemies } from '../../data/enemies';
-  import {
-    damage,
-    quickTiming,
-    slowTiming,
-    tackle,
-  } from '../../data/animation';
+  import { damage, quickTiming, shake, slowTiming } from '../../data/animation';
   import Background from './Background.svelte';
 
   export let level = 1;
@@ -52,14 +47,14 @@
   }
 
   function playerAttack() {
-    monster.animate(damage, slowTiming);
+    monster.animate(damage, quickTiming);
     enemy.life = enemy.life - hero.power;
     switchTrigger();
     resetCount();
   }
 
   function enemyAttack() {
-    monster.animate(tackle, quickTiming);
+    monster.animate(shake, slowTiming);
     dispatch('playerHit', { damage: enemy.power });
     hero.life -= enemy.power - hero.guard;
     move(attackBtn);
@@ -98,7 +93,9 @@
   {#if hero.life <= 0}
     <button class="btn" on:click={finishBattle}>💀 ...Game Over... 💀</button>
   {:else}
-    <Background />
+    <div>
+      <Background />
+    </div>
     <div class="container">
       {#if enemy.life <= 0}
         <div class="battle-reward">
@@ -110,6 +107,8 @@
         <div class="health-bars">
           <div>
             Monster:
+            {enemy.life}
+            <br />💀
             {#key enemy.life}
               <progress
                 in:fly={{ x: 5, duration: 200, easing: bounceOut, opacity: 1 }}
@@ -117,8 +116,7 @@
                 max={10 * level}
               />
             {/key}
-            {enemy.life}
-            💀
+            {#key count}{clock[count] ? clock[count] : ''}{/key}
           </div>
         </div>
         <div class="monster" bind:this={monster}>
@@ -131,7 +129,7 @@
             on:click={playerAttack}
             bind:this={attackBtn}
           >
-            {#key count}{clock[count]}{/key}Hit!🎯
+            🎯Hit!
           </button>
         {/if}
       {/if}
@@ -191,9 +189,9 @@
   }
   .monster {
     position: absolute;
-    top: 60%;
-    left: 50%;
     transform: translateX(-50%) translateY(-50%);
+    top: 80%;
+    left: 50%;
     font-size: 15rem;
   }
 
@@ -206,10 +204,10 @@
 
     .monster {
       position: absolute;
-      top: 50%;
+      top: 80%;
       left: 50%;
-      transform: translateX(-50%) translateY(-50%);
-      font-size: 9rem;
+      transform: translateX(-50%) translateY(-70%);
+      font-size: 13rem;
     }
   }
 </style>
